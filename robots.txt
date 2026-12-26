@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hnximi.github.io/yuebin/sitemap.xml
