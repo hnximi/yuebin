@@ -2,7 +2,7 @@
 
 Static, display-only version of the YUEBINMODA (Dongguan Yuebin Garments Co., Ltd.) website, published with GitHub Pages.
 
-- Live site: https://hnximi.github.io/yuebin/
+- Live site: https://yuebin.cc.cd/
 - Languages: English (`/`), 简体中文 (`/zh_cn/`), 日本語 (`/ja/`)
 - Pages: home, 7 categories, 12 products, 3 info pages — per language (69 pages total)
 
@@ -34,4 +34,4 @@ sitemap.xml robots.txt 404.html .nojekyll
 
 ## Local preview
 
-Any static server works, e.g. `python -m http.server` from a parent folder that maps this repo to `/yuebin/`.
+The site is built for the domain root. Any static server works, e.g. run `python -m http.server 8000` inside this folder and open http://127.0.0.1:8000/.
