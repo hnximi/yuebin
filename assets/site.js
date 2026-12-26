@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  /* ---------- back to top ---------- */
+  var root = document.documentElement;
+
+  /* ---------- back to top + sticky header shadow ---------- */
   var topBtn = document.createElement('button');
   topBtn.type = 'button';
   topBtn.className = 'yb-top';
@@ -12,9 +14,13 @@
   topBtn.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  window.addEventListener('scroll', function () {
-    topBtn.classList.toggle('show', window.scrollY > 400);
-  }, { passive: true });
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    topBtn.classList.toggle('show', y > 420);
+    root.classList.toggle('yb-scrolled', y > 36);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ---------- category: grid / list switch ---------- */
   var styleLabels = document.querySelectorAll('.product-tool .style-wrap label');
@@ -27,12 +33,7 @@
     });
   });
 
-  /* ---------- footer accordion on mobile ---------- */
-  document.querySelectorAll('footer .footer-link-wrap h6').forEach(function (h) {
-    h.addEventListener('click', function () { h.parentElement.classList.toggle('active'); });
-  });
-
-  /* ---------- home hero slideshow ---------- */
+  /* ---------- home hero slideshow (only when a module has 2+ slides) ---------- */
   if (typeof Swiper !== 'undefined') {
     document.querySelectorAll('.module-slideshow.swiper').forEach(function (el) {
       var slides = el.querySelectorAll('.swiper-slide').length;
@@ -46,7 +47,7 @@
     });
   }
 
-  /* ---------- product gallery ---------- */
+  /* ---------- product gallery: hover / click thumbnails to swap main image ---------- */
   var thumbs = document.querySelectorAll('#swiper .swiper-slide a');
   var mainImg = document.querySelector('#zoom .product-img img');
   function selectThumb(a) {

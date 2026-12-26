@@ -14,15 +14,16 @@ categories/<id>/index.html  category listing
 products/<id>/index.html    product detail
 pages/<id>/index.html       About / Distribution information / Terms of use
 zh_cn/ , ja/                localized copies
-assets/                     site.css + site.js (static interactions)
-build/ vendor/ fonts/       theme CSS / JS libraries / fonts
+assets/                     site.css + site.js (static interactions), theme/*.css (base theme), home/*.webp (home photos)
+vendor/ fonts/              JS libraries / fonts
 cache/ image/ upload/       optimized images (WebP)
 sitemap.xml robots.txt 404.html .nojekyll
 ```
 
-## What changed vs. the PHP (BeikeShop) original
+## What changed vs. the original PHP storefront
 
 - Pure static HTML/CSS/JS — no PHP, database, session, cart, login, checkout, wishlist, search or live-chat backend.
+- Platform signatures removed: generated HTML comments, generator meta tags and vendor folder names are not published.
 - Product prices are shown directly (previously required login); stock/quantity/add-to-cart removed; inquiry buttons (WhatsApp / email) added on product pages.
 - Product gallery, category grid/list switch, hero slider, mobile menu, language switcher (EN / 中文 / 日本語) work fully client-side.
 - Images converted to WebP and resized; total site payload reduced from ~690 MB of source uploads to ~10 MB.
